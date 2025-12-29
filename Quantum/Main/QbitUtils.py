@@ -47,13 +47,9 @@ def findPrivateQbitById(privateQbits, id):
 
 #Функция для измерения состояния кубита
 def measureQbit(simulator, qbit, numberOfMeasuresOfSingleQbit):
-    programm = QProg() << qbit.circuit << measure(qbit.id, 0)    #qbit.id)
+    programm = QProg() << qbit.circuit << measure(qbit.id, 0)   
     simulator.run(programm, numberOfMeasuresOfSingleQbit)
     result = simulator.result().get_counts()
-    #print("Кубит с id "+str(qbit.id))
-    #print(result)
-    ones = result.get('1', 0)
-    #print("Количество единиц:", ones)
     return result
 
 #Функция для измерения состояний кубитов токена
@@ -62,7 +58,7 @@ def measureToken(simulator, token, numberOfMeasuresOfSingleQbit, permissibleNumb
         return False
     success = True
     for qbit in token.arrayOfPublicQbits: 
-        programm = QProg() << qbit.circuit << measure(qbit.id, 0)    #qbit.id)
+        programm = QProg() << qbit.circuit << measure(qbit.id, 0)  
         simulator.run(programm, numberOfMeasuresOfSingleQbit)
         result = simulator.result().get_counts()
         #print("Кубит с id "+str(qbit.id))
